@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 35
+
+[engines]
+smtbmc boolector
+# abc pdr
+
+[script]
+read -define MODE_FCFS = 1 	# MODE_FCFS, MODE_RR, MODE_WRR
+read -formal design.sv
+prep -top top_formal_wrapper
+
+[files]
+design.sv
